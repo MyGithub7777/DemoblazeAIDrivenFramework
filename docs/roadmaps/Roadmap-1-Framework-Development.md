@@ -1,20 +1,20 @@
 # Roadmap 1 - Framework Development
 
-Status: Planning only. Do not start implementation until instructed.
+Status: Roadmap 1 complete. Phases 1 and 2 implemented and validated.
 
 ## Reference and project assessment
 
 - Reference: [Roadmap-1-Reference.md](../reference/Roadmap-1-Reference.md), stored in `docs/reference/`.
-- The project currently contains `README.md` and the reference document. No package manifest, dependencies, framework configuration, features, page objects or step definitions exist yet.
+- Initial assessment before implementation: the project contained only `README.md` and the reference document. Phase 1 has now added the package files, configuration, login feature, page object and step definitions; see the validation log.
 - The README describes a Playwright, TypeScript and Playwright BDD framework. The repository name is `DemoblazeAIDrivenFramework`, while the reference demonstrates SauceDemo.
-- This plan follows the reference's SauceDemo login examples in the existing repository. Before implementation, establish whether the intended application is SauceDemo or Demoblaze. If Demoblaze is required, adjust URLs, credentials, locators, feature text and assertions to its actual behavior before coding; do not assume SauceDemo examples apply to it.
+- This plan follows the reference's SauceDemo login examples in the existing repository. Phase 1 follows the authorized roadmap using SauceDemo. If Demoblaze is required, adjust URLs, credentials, locators, feature text and assertions to its actual behavior before coding; do not assume SauceDemo examples apply to it.
 - Use Playwright as the test runner with `playwright-bdd`; no separate Cucumber runner is required.
 
 ## Working rules
 
 Follow the steps in order. Complete each validation before advancing. Introduce direct page object creation in Phase 1, then replace it with fixtures in Phase 2, as the reference teaches.
 
-Run commands from the existing repository root in PowerShell. Do not create another project directory. Commands below are planned commands and have not been executed for framework setup or testing.
+Run commands from the existing repository root in PowerShell. Do not create another project directory. Use npm.cmd and npx.cmd in this Windows PowerShell session because execution policy blocks npm.ps1/npx.ps1. Validation results are recorded below.
 
 ## Phase 1 - Basic framework setup
 
@@ -234,4 +234,19 @@ Roadmap 1 is complete when the three login scenarios pass using reusable page ob
 
 Products, Cart and Checkout page objects and fixtures are follow-up work after this roadmap. Keep repeated business steps in Gherkin Background, reusable dependencies in fixtures, and cross-cutting setup/evidence in hooks when needed. Prefer built-in screenshot and trace support. AI features, CI pipelines and additional reporting systems are outside this roadmap.
 
-Implementation progress: not started. Future implementation must follow this roadmap and record any necessary scope adjustment before proceeding.
+Implementation progress: see the step validation log below. Phase 1 uses SauceDemo as specified in this roadmap; the repository name is retained. Phase 2 was subsequently authorized and is now complete.
+
+## Step validation log
+
+- Step 1 complete: Node v26.13.1 and npm 11.20.0 available. VS Code found; installed extensions include ms-playwright.playwright 1.1.19 and cucumberopen.cucumber-official 1.12.1. Extension CLI cannot start under sandbox permissions, so installation was verified from the extension directory. Use npm.cmd/npx.cmd without changing execution policy. Package compatibility will be checked during installation.
+
+- Step 2 complete: initialized TypeScript Playwright with Chromium in the existing root using --quiet --lang=TypeScript --browser=chromium --no-examples. Browser installation succeeded; required folders and root configuration/package files exist. No starter examples or CI workflow created. git check-ignore confirms every planned secret/artifact path is ignored.
+- Step 3 complete: installed @playwright/test 1.65.2, playwright-bdd 9.2.1, TypeScript 7.0.2, @types/node 26.6.11 and dotenv 18.0.10. npm ls --depth=0 passes; install reports no vulnerabilities or engine incompatibilities. Local .env created with reference values; git check-ignore .env passes.
+- Step 4 complete: tsconfig.json matches the reference settings. npx.cmd tsc --noEmit passes.
+- Step 5 complete: central config now uses BDD feature/step globs, dotenv, Chromium headed mode, reference timeouts, HTML/list reporters and failure screenshots/traces. No starter examples exist. npx.cmd tsc --noEmit passes.
+- Step 6 complete: added the exact reference smoke scenario and step text. Gherkin parser validates one scenario with four steps. Binding validation follows in Step 7.
+- Step 7 complete: reference LoginPage and direct-construction step definitions implemented. Assertions remain in steps; locators are private with getters. TypeScript check and BDD generation pass, confirming all four bindings without undefined/duplicate steps.
+- Step 8 complete: TypeScript and BDD generation pass; --list discovers exactly one scenario. Headed Chromium valid login passes (1 passed). Initial sandbox run could not access the browser executable; rerunning with installed-browser access passed. HTML report served at localhost:9323 and returned HTTP 200. Report server stopped after validation.
+- Step 9 complete: valid, invalid and locked-out scenarios implemented with reused page methods and direct page object construction. TypeScript and BDD generation pass; --list discovers exactly three scenarios; headed Chromium run reports 3 passed (13.4s). Fresh HTML report serves successfully (HTTP 200). Secrets/generated artifacts remain ignored. Phase 1 complete; Steps 10-11 (Phase 2) not started.
+- Step 10 complete: added typed test-scoped loginPage fixture and fixture-bound BDD registrations; all eight step definitions now use injected loginPage. Central configuration includes fixtures.ts. Direct POM creation exists only in the fixture; login remains a scenario action. TypeScript checking and BDD generation pass without duplicate or undefined steps.
+- Step 11 complete: TypeScript checking, BDD generation and discovery pass; all three fixture-based scenarios pass in headed Chromium (3 passed, 8.5s). Fresh HTML report returns HTTP 200; report server stopped. README documents prerequisites, local environment setup, commands, fixture structure and troubleshooting. Final review found .env tracked and missing its ignore rule; restored the rule and removed .env from the index while retaining the local file. Existing commits may still contain its earlier contents. Generated artifacts remain ignored. Roadmap 1 complete.
