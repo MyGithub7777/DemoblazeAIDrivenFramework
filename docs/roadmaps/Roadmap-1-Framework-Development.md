@@ -1,6 +1,6 @@
 # Roadmap 1 - Framework Development
 
-Status: Phase 1 complete and validated. Phase 2 remains pending.
+Status: Roadmap 1 complete. Phases 1 and 2 implemented and validated.
 
 ## Reference and project assessment
 
@@ -234,7 +234,7 @@ Roadmap 1 is complete when the three login scenarios pass using reusable page ob
 
 Products, Cart and Checkout page objects and fixtures are follow-up work after this roadmap. Keep repeated business steps in Gherkin Background, reusable dependencies in fixtures, and cross-cutting setup/evidence in hooks when needed. Prefer built-in screenshot and trace support. AI features, CI pipelines and additional reporting systems are outside this roadmap.
 
-Implementation progress: see the step validation log below. Phase 1 uses SauceDemo as specified in this roadmap; the repository name is retained. Phase 2 is not authorized in this implementation pass.
+Implementation progress: see the step validation log below. Phase 1 uses SauceDemo as specified in this roadmap; the repository name is retained. Phase 2 was subsequently authorized and is now complete.
 
 ## Step validation log
 
@@ -248,3 +248,5 @@ Implementation progress: see the step validation log below. Phase 1 uses SauceDe
 - Step 7 complete: reference LoginPage and direct-construction step definitions implemented. Assertions remain in steps; locators are private with getters. TypeScript check and BDD generation pass, confirming all four bindings without undefined/duplicate steps.
 - Step 8 complete: TypeScript and BDD generation pass; --list discovers exactly one scenario. Headed Chromium valid login passes (1 passed). Initial sandbox run could not access the browser executable; rerunning with installed-browser access passed. HTML report served at localhost:9323 and returned HTTP 200. Report server stopped after validation.
 - Step 9 complete: valid, invalid and locked-out scenarios implemented with reused page methods and direct page object construction. TypeScript and BDD generation pass; --list discovers exactly three scenarios; headed Chromium run reports 3 passed (13.4s). Fresh HTML report serves successfully (HTTP 200). Secrets/generated artifacts remain ignored. Phase 1 complete; Steps 10-11 (Phase 2) not started.
+- Step 10 complete: added typed test-scoped loginPage fixture and fixture-bound BDD registrations; all eight step definitions now use injected loginPage. Central configuration includes fixtures.ts. Direct POM creation exists only in the fixture; login remains a scenario action. TypeScript checking and BDD generation pass without duplicate or undefined steps.
+- Step 11 complete: TypeScript checking, BDD generation and discovery pass; all three fixture-based scenarios pass in headed Chromium (3 passed, 8.5s). Fresh HTML report returns HTTP 200; report server stopped. README documents prerequisites, local environment setup, commands, fixture structure and troubleshooting. Final review found .env tracked and missing its ignore rule; restored the rule and removed .env from the index while retaining the local file. Existing commits may still contain its earlier contents. Generated artifacts remain ignored. Roadmap 1 complete.

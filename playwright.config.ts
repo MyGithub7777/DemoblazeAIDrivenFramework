@@ -4,7 +4,7 @@ import 'dotenv/config';
 
 const testDir = defineBddConfig({
   features: 'features/**/*.feature',
-  steps: 'src/step-definitions/**/*.ts',
+  steps: ['src/config/fixtures.ts', 'src/step-definitions/**/*.ts'],
 });
 
 export default defineConfig({
