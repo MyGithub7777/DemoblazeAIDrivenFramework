@@ -54,3 +54,21 @@ docs/roadmaps/Roadmap-1-Framework-Development.md
 Each scenario receives its own `loginPage` fixture backed by Playwright's isolated `page`. Steps import the fixture-bound `Given`, `When` and `Then`; login stays an explicit scenario action. Page objects provide locators and actions, while steps contain assertions.
 
 Dependencies, `.env`, generated `.features-gen/` tests and execution artifacts are ignored by Git. Do not edit generated tests manually. Empty reserved directories may not appear in a fresh checkout until needed.
+
+## Reusable AI skills
+
+Seven project skills live under `.agents/skills/`. They can be used independently with supplied inputs; they do not require an orchestration agent or a previous skill run. Codex's local loader has verified all seven as enabled repository skills. Refresh the project/session if a newly added skill is absent from your current skill picker. You can also explicitly ask Codex to read its `SKILL.md` by path.
+
+| Skill | Purpose | Example request |
+| --- | --- | --- |
+| `requirement-analysis` | Identify testable criteria and critical gaps | Use $requirement-analysis to analyse this requirement: [requirement]. |
+| `test-scenario-design` | Design mapped positive, negative and edge cases | Use $test-scenario-design with this analysed requirement: [summary and criteria]. |
+| `bdd-feature-generation` | Propose Gherkin and reused/new bindings | Use $bdd-feature-generation with these scenarios: [scenarios]. Return a proposal only. |
+| `framework-impact-analysis` | Plan minimal framework changes | Use $framework-impact-analysis for this proposed Gherkin: [content]. |
+| `automation-implementation` | Implement an authorized plan using fixtures and POM | Use $automation-implementation to implement this validated plan and Gherkin: [plan and content]. |
+| `code-review` | Review correctness, reuse and framework conventions | Use $code-review to review these changes against this requirement: [scope and requirement]. |
+| `execution-and-debugging` | Run reviewed tests and diagnose failures with bounded repair | Use $execution-and-debugging to run these reviewed scenarios: [scope and review status]. |
+
+The Gherkin skill proposes content; the implementation skill writes feature/code changes. Analysis and review skills leave automation source unchanged. Execution resolves blocking review findings first, repairs only authorized automation faults, and allows at most two repair attempts after an initial failure. It reports application and environment issues separately without weakening valid assertions.
+
+See [Roadmap 2](docs/roadmaps/Roadmap-2-AI-Driven-Reusable-Skills.md) and [skill validation evidence](docs/roadmaps/Roadmap-2-Skill-Validation.md) for scope and results. Behavioral checks are manual author-run exercises plus real command/browser checks, not independent-agent evaluations. Sample automation and fault evidence remain under ignored `reports/skill-validation/`; the live suite still contains only its original three scenarios. Orchestration is reserved for Roadmap 3.
